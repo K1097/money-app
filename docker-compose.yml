@@ -1,0 +1,25 @@
+# Development only: API + PostgreSQL.
+# Secrets are passed via environment variables or a local .env (not committed).
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=moneyapp;Username=moneyapp;Password=${POSTGRES_PASSWORD:-devpassword}
+    depends_on:
+      - db
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_DB=moneyapp
+      - POSTGRES_USER=moneyapp
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-devpassword}
+    ports:
+      - "5432:5432"
+    volumes:
+      - moneyapp-db:/var/lib/postgresql/data
+
+volumes:
+  moneyapp-db:
