@@ -1,6 +1,8 @@
 @MoneyApp.Api_HostAddress = http://localhost:5119
 
-GET {{MoneyApp.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{MoneyApp.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "user@example.com", "password": "change-me-please" }
 
 ###

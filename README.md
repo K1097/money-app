@@ -41,17 +41,46 @@ money-app/
 └── README.md
 ```
 
-## 起動方法（雛形生成後に有効）
+## 起動方法
 
-前提：.NET SDK 8、Docker／docker-compose（DB と一緒に動かす場合）。
+前提：.NET SDK 8、PostgreSQL（または Docker／docker compose）。
+
+必要な環境変数：
+
+| 変数 | 内容 |
+|---|---|
+| `Jwt__Key` | JWT 署名鍵（32 文字以上。未設定だと起動時にエラー） |
+| `ConnectionStrings__Default` | PostgreSQL の接続文字列 |
 
 ```bash
 dotnet build
 dotnet test
-docker compose up   # API と PostgreSQL を起動
+
+# ローカルで直接起動
+export Jwt__Key="<32文字以上のローカル用の値>"
+export ConnectionStrings__Default="Host=localhost;Port=5432;Database=moneyapp;Username=moneyapp;Password=<パスワード>"
+dotnet run --project src/MoneyApp.Api
+
+# API と PostgreSQL を一緒に起動（http://localhost:8080）
+docker compose up --build
 ```
 
-接続文字列や JWT 署名鍵などの秘密情報は環境変数か `.env`（Git 管理外）で渡し、コミットしない。
+`docker-compose.yml` の `Jwt__Key` はローカル開発専用のダミー値。本番では環境ごとに別の値を設定する。秘密情報は環境変数か `.env`（Git 管理外）で渡し、コミットしない。Development 環境では `/swagger` で API を試せる。
+
+## API 一覧（要約）
+
+ベースパスは `/api/v1`。`/auth/*` 以外は JWT が必要。
+
+| メソッド | パス | 概要 |
+|---|---|---|
+| POST | `/auth/register`, `/auth/login` | 登録／ログイン（JWT 発行） |
+| GET, POST | `/categories` | カテゴリの一覧・作成 |
+| GET, POST | `/expenses` | 支出の一覧・登録 |
+| GET, PUT, DELETE | `/expenses/{id}` | 支出の取得・更新・削除 |
+| GET | `/summary/monthly?year=&month=` | 月次集計 |
+| POST | `/simulations/repayment` | 返済シミュレーション |
+
+詳細（項目・データモデル）は [docs/design.md](docs/design.md) を参照。
 
 ## 進め方
 
