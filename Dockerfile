@@ -2,7 +2,7 @@ FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 COPY MoneyApp.sln ./
 COPY src/MoneyApp.Api/MoneyApp.Api.csproj src/MoneyApp.Api/
-RUN dotnet restore MoneyApp.sln
+RUN dotnet restore src/MoneyApp.Api/MoneyApp.Api.csproj
 COPY . ./
 RUN dotnet publish src/MoneyApp.Api/MoneyApp.Api.csproj -c Release -o /app/publish --no-restore
 

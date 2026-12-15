@@ -8,7 +8,7 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       # アプリは ConnectionStrings:Default を読む（環境変数では __ 区切り）
-      - ConnectionStrings__Default=Host=db;Port=5432;Database=moneyapp;Username=moneyapp;Password=${POSTGRES_PASSWORD:-devpassword}
+      - ConnectionStrings__Default=Host=db;Port=5432;Database=moneyapp;Username=moneyapp;Password=${POSTGRES_PASSWORD:?POSTGRES_PASSWORDを設定してください}
       # ローカル開発専用のダミー値（32文字以上）。本番では環境ごとに別の値を設定する。
       - Jwt__Key=local-dev-only-dummy-key-change-me-0123456789
     depends_on:
@@ -18,7 +18,7 @@ services:
     environment:
       - POSTGRES_DB=moneyapp
       - POSTGRES_USER=moneyapp
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-devpassword}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?POSTGRES_PASSWORDを設定してください}
     ports:
       - "5432:5432"
     volumes:

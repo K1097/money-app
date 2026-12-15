@@ -62,10 +62,11 @@ export ConnectionStrings__Default="Host=localhost;Port=5432;Database=moneyapp;Us
 dotnet run --project src/MoneyApp.Api
 
 # API と PostgreSQL を一緒に起動（http://localhost:8080）
+cp .env.example .env   # 中の POSTGRES_PASSWORD を自分の値に書き換える
 docker compose up --build
 ```
 
-`docker-compose.yml` の `Jwt__Key` はローカル開発専用のダミー値。本番では環境ごとに別の値を設定する。秘密情報は環境変数か `.env`（Git 管理外）で渡し、コミットしない。Development 環境では `/swagger` で API を試せる。
+`docker-compose.yml` の `Jwt__Key` はローカル開発専用のダミー値。本番では環境ごとに別の値を設定する。秘密情報は環境変数か `.env`（Git 管理外）で渡し、コミットしない。DB パスワードは `.env` の `POSTGRES_PASSWORD` が必須（未設定だと起動しない）。Development 環境では `/swagger` で API を試せる。
 
 ## API 一覧（要約）
 

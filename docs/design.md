@@ -94,11 +94,12 @@ dotnet run --project src/MoneyApp.Api
 ### docker compose
 
 ```bash
+cp .env.example .env   # 中の POSTGRES_PASSWORD を自分の値に書き換える（.env は Git 管理外）
 docker compose up --build
 ```
 
-API（http://localhost:8080）と PostgreSQL が起動する。`docker-compose.yml` にはローカル開発専用のダミーの `Jwt__Key` が入っている。DB のパスワードは `POSTGRES_PASSWORD`（未指定時は開発用の既定値）で変更できる。本番相当の環境では、環境ごとに別の値を設定すること。
+API（http://localhost:8080）と PostgreSQL が起動する。`docker-compose.yml` にはローカル開発専用のダミーの `Jwt__Key` が入っている。DB のパスワードは `.env` の `POSTGRES_PASSWORD` で渡す（未設定だと compose がエラーで止まる）。本番相当の環境では、環境ごとに別の値を設定すること。
 
 ## 既知の未対応
 
-- DB スキーマの作成（マイグレーション等）はまだ実装していない。
+- 現時点で特になし。
